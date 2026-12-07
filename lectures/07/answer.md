@@ -4,20 +4,22 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：　```36 to add, 0 to change, 0 to destroy.```
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
-
+Codespaceが閉じてしまったので不明
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行： website_bucket_name = "simplechat-web-0500c2889b460a836b0e0ebe85"
+- STEP 4 の `cloudfront_distribution_id`："E2INXNM4PA324B"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-07T09:19:37.483000+00:00 2026/12/07/[$LATEST]31ad53418cf0435a982c5b671ae2050c Using model: us.amazon.nova-lite-v1:0
+2026-12-07T09:19:42.185000+00:00 2026/12/07/[$LATEST]31ad53418cf0435a982c5b671ae2050c Bedrock response: {"output": {"message": {"content": [{"text": "\"Bedrock\" は英語で「基盤」や「岩盤」を意味する言葉です。異なる状況や分野で様々な意味を持ちます：\n\n1. **地質学**：\n   - **岩盤**：地球の表面下の固体岩石層のことを指します。これは、土壌や堆積物が剥がれて露出している地下の岩層のことです。\n\n2. **コンピュータおよびソフトウェア**：\n   - **Microsoft Bedrock**：マイクロソフトが開発した組み込みシステム用のオペレーティングシステムのコードネームでした。後にWindows CEとして一般に知られるようになりました。\n\n3. **メタファー的使用**：\n   - **基盤**：比喩的に、組織やシステム、アイデアの根本部分を指すことができます。例えば、「会社のベッドロック」は、会社の基本的な構造や価値観を意味する場合があります。\n\n4. **コンピュータゲーム**：\n   - **Minecraft**：Mojang Studiosが開発したサバイバルゲーム「Minecraft」の開発中のコードネームが「Bedrock」でした。\n\nこれらの例は、\"Bedrock\"が異なる文脈で異なる意味を持つことを示しています。文脈に応じて適切な意味を理解することが重要です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 4, "outputTokens": 283, "totalTokens": 287, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-07T09:19:42.188000+00:00 2026/12/07/[$LATEST]31ad53418cf0435a982c5b671ae2050c REPORT RequestId: 87b295f4-4238-4462-b92c-c8daf78086b9    Duration: 6444.43 ms   Billed Duration: 6784 ms Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 339.49 ms
 ```
 
 - 気づき・疑問：
@@ -26,8 +28,8 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：基礎
+- やったこと：アプリの公開
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
 - AI ツールを使った箇所と、自分で確かめた範囲：
 - 気づき・疑問：
